@@ -22,15 +22,17 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Compiling Java Application...'
-                bat 'javac AppTest.java'
+                bat 'javac App.java AppTest.java'
             }
         }
 
         stage('Run Application') {
             steps {
+                echo 'Running Java Application...'
+                bat 'java App'
+
                 echo 'Running Java Test Application...'
                 bat 'java AppTest'
-                echo 'Running Java Application...'
             }
         }
     }
@@ -38,12 +40,12 @@ pipeline {
     post {
         success {
             echo 'CI Pipeline completed successfully'
-            echo 'SUCCESS: CI Pipeline completed successfully!'
+            echo 'SUCCESS: All Java tests passed!'
         }
 
         failure {
             echo 'CI Pipeline failed'
-            echo 'ERROR: CI Pipeline failed. Check Console Output.'
+            echo 'ERROR: Check Console Output.'
         }
 
         always {
@@ -51,3 +53,4 @@ pipeline {
         }
     }
 }
+
