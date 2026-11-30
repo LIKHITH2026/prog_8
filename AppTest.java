@@ -1,6 +1,6 @@
 public class AppTest {
     public static void main(String[] args) {
-        int a = 10, b = 20;
+        int a = 10, b = 200;
         int sum = a + b; 
         System.out.println("Testing Java Applications");
         System.out.println("value of a: " + a);
