@@ -28,18 +28,21 @@ pipeline {
 
         stage('Run Application') {
             steps {
-                echo 'Running Java Application...'
+                echo 'Running Java Test Application...'
                 bat 'java AppTest'
+                echo 'Running Java Application...'
             }
         }
     }
 
     post {
         success {
+            echo 'CI Pipeline completed successfully'
             echo 'SUCCESS: CI Pipeline completed successfully!'
         }
 
         failure {
+            echo 'CI Pipeline failed'
             echo 'ERROR: CI Pipeline failed. Check Console Output.'
         }
 
